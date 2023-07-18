@@ -1,0 +1,144 @@
+.headheader {
+    font-family: Playfair Display;
+    font-size : 45px;
+    color: #9fd6b4;
+    text-align: center;
+    margin-top: 10px;
+
+}
+
+.headsubheader {
+    font-family : Playfair Display;
+    font-size: 25px;
+    color: black;
+    text-align : center;
+    margin-bottom: 10px;
+}
+
+nav .navbar-brand
+{
+    font-size: xx-large;
+}
+
+/* Colors for brand */
+nav .navbar-brand .blue
+{
+    color: #537fbe;
+}
+
+nav .navbar-brand .red
+{
+    color: #ea433b;
+}
+
+nav .navbar-brand .yellow
+{
+    color: #f5b82e;
+}
+
+nav .navbar-brand .green
+{
+    color: #2e944b;
+}
+
+.mb-3
+{
+    margin-top: 0px;
+}
+
+.dropdown
+{
+    width: 210px;
+    font-family : Poppins;
+    border-radius: 5px;
+}
+
+.dropdown:focus
+{
+    /* https://stackoverflow.com/questions/5670879/css-html-create-a-glowing-border-around-an-input-field */
+    border-color: #9ecaed;
+    box-shadow: 0 0 20px #9ecaed;
+
+}
+.currency-wrap
+{
+    position:relative;
+}
+
+.currency-code
+{
+    position:absolute;
+    margin-left: -7.8%;
+    margin-top: 0.5%;
+
+}
+
+#donutchart
+{
+    display: inline-block;
+    text-align: center;
+    justify-content: center;
+    margin: 0 auto;
+
+}
+
+/* https://stackoverflow.com/questions/33454409/change-font-on-google-bar-chart */
+#donutchart text
+{
+    font-family: Playfair Display;
+    font-size: 16px;
+}
+
+#curve_chart
+{
+    display: inline-block;
+    text-align: center;
+    justify-content: center;
+    margin: 0 auto;
+
+}
+
+#curve_chart text
+{
+    font-family: Playfair Display;
+    font-size: 16px;
+}
+
+.container-fluid
+{
+    position: relative;
+    display: inline-block;
+
+}
+
+.convert
+{
+    background-color: #9fd6b4;
+    margin-bottom: 25px;
+    padding: 1rem 1rem 1rem 1rem;
+    border-radius: 1%;
+}
+
+.dropdown
+{
+    max-height: 70vh;
+    overflow: scroll;
+}
+
+.table {
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--bs-border-color);
+    --bs-table-accent-bg: transparent;
+    --bs-table-striped-color: var(--bs-body-color);
+    --bs-table-striped-bg: rgba(0, 0, 0, 0.05);
+    --bs-table-active-color: var(--bs-body-color);
+    --bs-table-active-bg: rgba(0, 0, 0, 0.1);
+    --bs-table-hover-color: var(--bs-body-color);
+    --bs-table-hover-bg: rgba(0, 0, 0, 0.075);
+    width: 100%;
+    margin-bottom: 1rem;
+    color: var(--bs-table-color);
+    vertical-align: top;
+    border-color: var(--bs-table-border-color);
+}

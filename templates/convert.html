@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block main %}
+
+{% if length == 1 %}
+<h3 class="convert"> {{ convertlist[0] }}</h3>
+{% endif %}
+
+<form action="/convert" method="post">
+
+    <div class="mb-3">
+        <select class="dropdown" id="currency1" name="currency1">
+            <option disabled selected>From Country:</option>
+        {% for key, values in currencies.items() %}
+            <option>[{{ key }}] {{ values }}</option>
+        {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3" >
+        <select class="dropdown" id="currency2" name="currency2">
+            <option disabled selected>To Country:</option>
+        {% for key, values in currencies.items() %}
+            <option>[{{ key }}] {{ values }}</option>
+        {% endfor %}
+        </select>
+    </div>
+    <div class="mb-3" class="currency-wrap"></div>
+        <span class="currency-code" style="margin-top: 0.75%; margin-left: -7.3%">$</span>
+        <input style="margin-top: 20px" inputmode="decimal" autocomplete="off" autofocus class="form-control mx-auto w-auto" id="amount1" name="amount1" placeholder="Amount"
+            type="text" pattern="[0-99]*[.,]?[0-99]*"required>
+
+    </div>
+
+    <button style="margin-top: 20px" class="btn btn-primary" type="submit">Convert</button>
+</form>
+
+
+{% endblock %}

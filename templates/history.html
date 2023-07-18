@@ -1,0 +1,40 @@
+{% extends "layout.html"%}
+{% block main %}
+<div class="container py-5 text-center">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th class="text-center">Income</th>
+                <th class="text-center">Expenses</th>
+                <th class="text-center">Amount</th>
+                <th class="text-center">Transaction Date</th>
+            </tr>
+        </thead>
+        <tbody>
+    {% for dict in history %}
+            <tr>
+        {% if dict['Category'] == 'Income'%}
+                <td>Salary</td>
+                <td></td>
+                <td>${{dict['Amount']}}</td>
+                <td>{{dict['Month']}}/{{dict['Day']}}</td>
+        {% else %}
+                <td></td>
+                <td> {{dict['Category']}}</td>
+                <td>${{dict['Amount']}}</td>
+                <td>{{dict['Month']}}/{{dict['Day']}}</td>
+        {% endif %}
+            </tr>
+    {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td class="border-0 fw-bold text-end" colspan="3" style="color:green">Budget Balance</td>
+                <td class="border-0 text-center" style="color:green">${{budget}}</td>
+            </tr>
+
+        </tfoot>
+    </table>
+</div>
+
+{% endblock %}

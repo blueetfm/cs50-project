@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block main %}
+
+<!--Pie Chart-->
+
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script type="text/javascript">
+  // https://developers.google.com/chart/interactive/docs/gallery/piechart#configuration-options
+
+    google.charts.load("current", {packages:["corechart"]});
+    google.charts.setOnLoadCallback(drawChart);
+    function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+            // Loop through both keys and values, by using the items() function:
+            ['Category', 'Amount'],
+        {% for key, value in transactdict.items() %}
+            ['{{ key }}' , {{ value }}],
+        {% endfor %}
+        ]);
+
+        var options = {
+          title: 'Cash Flow in {{ month }}',
+          pieHole: 0.4,
+
+
+        };
+
+        var chart = new google.visualization.PieChart(document.getElementById('donutchart'));
+        chart.draw(data, options);
+      }
+</script>
+<form action="/" method="post">
+  <div class="container-fluid">
+    <select class="dropdown" style="margin-bottom: 30px" id="month" name="month" onchange="this.form.submit();">
+      <option selected>{{ month }}</option>
+    {% for displaymonth in monthstodisplay %}
+      <option> {{ displaymonth }}</option>
+    {% endfor %}
+    </select>
+    <h3>Cash Flow in {{ month }} by Category</h3>
+  </div>
+</form>
+
+<h4 style="color: green">Outstanding Budget Balance: ${{budget}}</h4>
+<div id="donutchart" style="width: 900px; height: 500px;"></div>
+
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      // Line Chart
+      google.charts.load('current', {'packages':['corechart']});
+      google.charts.setOnLoadCallback(drawChart);
+
+      function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+          ['Day', 'Expenses', 'Salary'],
+        {% for x in range(length + 1)%}
+          [{{transactlist[x][0]}}, {{transactlist[x][1]}}, {{transactlist[x][2]}}],
+        {% endfor %}
+        ]);
+
+
+        var options = {
+          title: 'Cash Flow in {{ month }} by Day',
+          // curveType: 'function', (if u want a curve)
+          legend: { position: 'bottom' }
+        };
+
+        var chart = new google.visualization.LineChart(document.getElementById('curve_chart'));
+
+        chart.draw(data, options);
+      }
+</script>
+<hr>
+<h3 style="margin-top:50px">Cash Flow in {{ month }} by Day</h3>
+<h4> Outstanding Expenses: ${{transactlist[length][1]}}</h4>
+<h4> Outstanding Salary: ${{transactlist[length][2]}}</h4>
+<h4 style="color: green">Outstanding Budget Balance: ${{budget}}</h4>
+<div id="curve_chart" style="width: 900px; height: 500px"></div>
+
+{% endblock %}

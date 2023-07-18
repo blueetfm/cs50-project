@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+{% block main %}
+<form action="/update" method="post">
+<h3> Update Budget </h3>
+    <div class="mb-3" class="currency-wrap">
+        <span class="currency-code">$</span>
+        <input inputmode="decimal" autocomplete="off" autofocus class="form-control mx-auto w-auto" id="newbudget" name="newbudget"
+         placeholder="New Budget" type="number" pattern="[0-99]*[.,]?[0-99]*"required>
+    </div>
+    <button class="btn btn-primary" type="submit">Update Budget</button>
+</form>
+
+
+
+{% endblock %}
