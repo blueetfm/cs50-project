@@ -1,8 +1,7 @@
-# YOUR PROJECT TITLE
+Thrift-Spend
 #### Video Demo:  https://youtu.be/7O04mzRnDoI
 #### Description:
 
-# Your README.md file should be minimally multiple paragraphs in length, and should explain what your project is, what each of the files you wrote for the project contains and does, and if you debated certain design choices, explaining why you made them. Ensure you allocate sufficient time and energy to writing a README.md that documents your project thoroughly. Be proud of it! If it is too short, the system will reject it.
 
 My project, Thrift-Spend, is essentially a budget tracker / general finance app that allows you to track your day-to-day expenses to aid better financial planning.
 
