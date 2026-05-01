@@ -1,4 +1,4 @@
-Thrift-Spend
+# Thrift-Spend
 #### Video Demo:  https://youtu.be/7O04mzRnDoI
 #### Description:
 
